@@ -1,4 +1,5 @@
 import { normalizeSearchText, searchDocuments, searchTerms } from "./search-core.mjs";
+import { writeHistory } from "./history";
 
 type SearchState = "idle" | "loading" | "results" | "empty" | "error" | "missing";
 
@@ -176,7 +177,7 @@ class ArchiveSearch {
       else url.searchParams.delete("q");
       url.searchParams.delete("kind");
       url.searchParams.delete("section");
-      history.replaceState({}, "", url);
+      writeHistory(url);
     }
 
     this.resultsList.replaceChildren();

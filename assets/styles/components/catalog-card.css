@@ -120,6 +120,11 @@
   border-block-start: 1px solid var(--line-subtle);
 }
 
+/* Temporarily suppress the secondary count/date and read label in all layouts. */
+.catalog-card__footer[hidden] {
+  display: none;
+}
+
 .catalog-card--compact {
   min-height: 9.5rem;
 }

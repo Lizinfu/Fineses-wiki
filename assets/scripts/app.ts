@@ -1,4 +1,5 @@
 import { initNavigation } from "./navigation";
+import { initHierarchicalNavigation } from "./hierarchical-navigation";
 import { initMarginalNotes } from "./marginal-notes";
 import { initSearch } from "./search";
 import { initThemeToggle } from "./theme";
@@ -13,6 +14,7 @@ function boot(): void {
   document.documentElement.classList.remove("no-js");
   document.documentElement.classList.add("js");
 
+  initHierarchicalNavigation();
   initThemeToggle();
   initNavigation();
   initMarginalNotes();

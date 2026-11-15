@@ -1,6 +1,9 @@
 {
   "extends": "./tsconfig.atlas.json",
   "include": [
+    "assets/scripts/hierarchical-navigation.ts",
+    "assets/scripts/history.ts",
+    "assets/scripts/timeline.ts",
     "assets/scripts/signal-entry.ts",
     "assets/scripts/signal-field.ts",
     "assets/scripts/recommendations.ts",

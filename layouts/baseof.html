@@ -1,7 +1,14 @@
+{{- $ancestors := slice -}}
+{{- range .Ancestors -}}
+  {{- $ancestors = $ancestors | append .RelPermalink -}}
+{{- end -}}
 <!doctype html>
 <html
   class="no-js"
   data-theme="dark"
+  data-nav-page="{{ .RelPermalink }}"
+  data-nav-root="{{ site.Home.RelPermalink }}"
+  data-nav-ancestors="{{ $ancestors | jsonify }}"
   lang="{{ site.Language.LanguageCode | default "zh-CN" }}">
 <head>
   {{ partial "head/meta.html" . }}

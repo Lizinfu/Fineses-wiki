@@ -19,9 +19,7 @@ async function expectHidden(entry) {
 }
 
 async function expectShown(entry) {
-  await expect.poll(() => preview(entry).evaluate(node => Number(getComputedStyle(node).opacity))).toBeGreaterThan(0);
-  const opacity = await preview(entry).evaluate(node => Number(getComputedStyle(node).opacity));
-  expect(opacity).toBeLessThanOrEqual(0.3);
+  await expect.poll(() => preview(entry).evaluate(node => Number(getComputedStyle(node).opacity))).toBeCloseTo(0.8, 2);
   expect(await preview(entry).evaluate(node => getComputedStyle(node).backgroundImage)).not.toBe("none");
   await expect(preview(entry)).toHaveAttribute("aria-hidden", "true");
 }
@@ -133,7 +131,7 @@ test("body search results use the same optional target preview", async ({ page }
   await expect(page).toHaveURL(new RegExp(`${targetPath}$`));
 });
 
-test("light and dark modes retain a restrained preview with reduced motion", async ({ page }) => {
+test("light and dark modes retain an 80 percent right-edge preview with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/nations/");
   const entry = page.locator(catalogSelector);

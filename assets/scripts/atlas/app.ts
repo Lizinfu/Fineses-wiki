@@ -1,4 +1,5 @@
 import { createRenderer, type Point } from "./pixi-renderer";
+import { writeHistory } from "../history";
 import { createBlockBoard, BOARD_TILT } from "./blocks.mjs";
 import { MIN_ZOOM, MAX_ZOOM, COUNTRY_LABEL_ZOOM, constrainCameraY } from "./viewport.mjs";
 import {
@@ -149,7 +150,7 @@ export async function initAtlas(): Promise<void> {
     for (const key of ["entity", "area", "loc"]) url.searchParams.delete(key);
     for (const [key, value] of Object.entries(query))
       url.searchParams.set(key, value);
-    history[push ? "pushState" : "replaceState"]({}, "", url);
+    writeHistory(url, push ? "push" : "replace");
   }
   function fit(box: any, min = MIN_ZOOM) {
     return {

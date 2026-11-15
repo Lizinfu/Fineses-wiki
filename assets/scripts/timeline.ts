@@ -1,3 +1,5 @@
+import { writeHistory } from "./history";
+
 interface TimelineControls {
   query: HTMLInputElement;
   calendar: HTMLSelectElement;
@@ -209,7 +211,7 @@ class TimelineBrowser {
       else url.searchParams.delete(key);
     }
 
-    window.history.replaceState({}, "", url);
+    writeHistory(url);
   }
 }
 
