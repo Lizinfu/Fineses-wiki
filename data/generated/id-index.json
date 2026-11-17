@@ -768,6 +768,22 @@
       "咽沙河谷"
     ]
   },
+  "reg.gadrosi": {
+    "title": "加德罗斯神境",
+    "page_ref": "/regions/reg-gadrosi",
+    "content_path": "regions/reg-gadrosi/index.md",
+    "section": "regions",
+    "entity_kind": "region",
+    "schema": "region.v1",
+    "catalog_no": "REG-0601",
+    "aliases": [
+      "克里希达大陆",
+      "加德罗斯",
+      "消滞海",
+      "奥特莱斯",
+      "~%?…,# *'☆"
+    ]
+  },
   "reg.hav.mh": {
     "title": "莫里哈温",
     "page_ref": "/nations/nat-havfrentyr/region/Moryhavn",

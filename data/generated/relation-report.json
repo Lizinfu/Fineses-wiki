@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "totals": {
-    "entities": 66,
+    "entities": 67,
     "relations": 20,
     "backlinks": 20,
     "errors": 0,
