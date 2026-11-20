@@ -68,6 +68,17 @@ npx playwright test tests/browser/hierarchical-navigation.spec.mjs
 npm run test:browser
 ```
 
+GitHub Pages 项目站点还必须使用带子路径的构建验证。`SITE_BASE_PATH` 应与 Hugo 的 `--baseURL` 子路径一致；它同时用于测试服务器和层级导航测试的链接选择、页面访问及地址断言。仅设置 Playwright 的 `baseURL` 不会给以 `/` 开头的路径补上项目前缀。
+
+```powershell
+hugo --cleanDestinationDir --gc --minify --baseURL "https://example.invalid/ci-project/"
+$env:SITE_BASE_PATH = "/ci-project"
+npx playwright test tests/browser/hierarchical-navigation.spec.mjs
+Remove-Item Env:SITE_BASE_PATH
+```
+
+切回根路径测试前，应重新执行 `npm run wiki:build`。PR 校验工作流会先运行根路径的完整浏览器检查，再重新构建到 `/ci-project/` 并运行同一套层级导航测试，持续覆盖两种部署路径。
+
 验收应覆盖桌面和移动视口，并检查以下场景：
 
 - “殷国 → 地区与城市 → 永乐 → 点击地区与城市 → 浏览器后退”最终到达殷国，且点击上级后的前进历史仍可到达永乐。

@@ -1,10 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-const nations = "/nations/";
-const nation = "/nations/nat-yin/";
-const regions = "/nations/nat-yin/region/";
-const yongle = "/nations/nat-yin/region/yongle/";
-const qianyuan = "/nations/nat-yin/region/qianyuan/";
+const siteBasePath = (process.env.SITE_BASE_PATH ?? "").trim().split("/").filter(Boolean).join("/");
+
+function sitePath(pathname) {
+  const relativePath = pathname.replace(/^\/+/, "");
+  return siteBasePath ? `/${siteBasePath}/${relativePath}` : `/${relativePath}`;
+}
+
+const nations = sitePath("/nations/");
+const nation = sitePath("/nations/nat-yin/");
+const regions = sitePath("/nations/nat-yin/region/");
+const yongle = sitePath("/nations/nat-yin/region/yongle/");
+const qianyuan = sitePath("/nations/nat-yin/region/qianyuan/");
+const search = sitePath("/search/");
 
 async function expectRoute(page, pathname, hash = "") {
   await expect(page).toHaveURL((url) => url.pathname === pathname && url.hash === hash);
@@ -173,7 +181,7 @@ for (const legacy of [false, true]) {
     }
 
     test("search URL replacement preserves unrelated history state", async ({ page }) => {
-      await page.goto("/search/");
+      await page.goto(search);
       const input = page.locator("[data-search-input]");
       await expect(input).toBeEnabled();
       await page.evaluate(() => history.replaceState({
@@ -181,7 +189,7 @@ for (const legacy of [false, true]) {
         preservedTestState: { source: "another-page-feature" },
       }, "", location.href));
       await input.fill("卡夏");
-      await expect(page).toHaveURL((url) => url.searchParams.get("q") === "卡夏");
+      await expect(page).toHaveURL((url) => url.pathname === search && url.searchParams.get("q") === "卡夏");
       await expect(page.locator("[data-search-count]")).toHaveText("1 RESULTS");
       expect(await page.evaluate(() => history.state?.preservedTestState)).toEqual({
         source: "another-page-feature",

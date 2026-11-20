@@ -9,6 +9,12 @@ const targetPath = "/nations/nat-inibholc/";
 const catalogSelector = `a.catalog-card[href$="${targetPath}"]`;
 const preview = entry => entry.locator(":scope > .entry-preview");
 
+async function disableSmoothScrolling(page) {
+  // Smooth scrolling can continue after Playwright's automatic scroll and move
+  // the entry away from the pointer. Keep the preview's opacity animation active.
+  await page.evaluate(() => document.documentElement.style.setProperty("scroll-behavior", "auto", "important"));
+}
+
 async function focusWithKeyboard(page, target) {
   await page.keyboard.press("Tab");
   await target.focus();
@@ -45,6 +51,7 @@ test("configured catalog entries reveal a decorative right-side image without ch
   const requests = [];
   page.on("request", request => requests.push(request.url()));
   await page.goto("/nations/");
+  await disableSmoothScrolling(page);
   const entry = page.locator(catalogSelector);
   const other = page.locator('a.catalog-card[href$="/nations/nat-dunossai/"]');
   await expect(entry).toHaveAttribute("data-entry-preview", "");
@@ -118,6 +125,7 @@ test("taxonomy and relationship entries consume the target document preview", as
 
 test("body search results use the same optional target preview", async ({ page }, testInfo) => {
   await page.goto("/search/?q=卡夏");
+  await disableSmoothScrolling(page);
   const result = page.locator(".search-result").filter({ has: page.locator(`.search-result__title a[href$="${targetPath}"]`) });
   await expect(result).toHaveCount(1);
   await expect(preview(result)).toHaveCount(1);
@@ -154,6 +162,7 @@ test("previews remain a CSS enhancement when JavaScript is disabled", async ({ b
   try {
     const page = await context.newPage();
     await page.goto(new URL("/nations/", baseURL).href);
+    await disableSmoothScrolling(page);
     const entry = page.locator(catalogSelector);
     await expectHidden(entry);
     await entry.hover();

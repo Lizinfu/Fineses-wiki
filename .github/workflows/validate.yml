@@ -77,3 +77,11 @@ jobs:
 
       - name: Run browser accessibility and navigation checks
         run: npm run test:browser
+
+      - name: Build Hugo under a project path
+        run: hugo --cleanDestinationDir --gc --minify --baseURL "https://example.invalid/ci-project/"
+
+      - name: Check navigation under a project path
+        env:
+          SITE_BASE_PATH: /ci-project
+        run: npm run test:browser -- tests/browser/hierarchical-navigation.spec.mjs
